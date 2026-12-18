@@ -88,7 +88,7 @@ class _TaskListScreenState extends ConsumerState<TaskListScreen> {
                       : 'Search completed tasks...',
                   prefixIcon: const Icon(Icons.search_rounded),
                   filled: true,
-                  fillColor: Colors.white.withOpacity(0.05),
+                  fillColor: Colors.white.withValues(alpha: 0.05),
                   border: OutlineInputBorder(
                     borderRadius: BorderRadius.circular(16),
                     borderSide: BorderSide.none,
@@ -98,7 +98,7 @@ class _TaskListScreenState extends ConsumerState<TaskListScreen> {
               const SizedBox(height: 15),
 
               // cattagory filter
-              ToChipsContainer(isDark),
+              _toChipsContainer(isDark),
               const SizedBox(height: 15),
 
               // main track list area
@@ -178,7 +178,7 @@ class _TaskListScreenState extends ConsumerState<TaskListScreen> {
   }
 
   // catagory widget helper
-  Widget ToChipsContainer(bool isDark) {
+  Widget _toChipsContainer(bool isDark) {
     return SingleChildScrollView(
       scrollDirection: Axis.horizontal,
       child: Row(
@@ -250,11 +250,12 @@ class _TaskListScreenState extends ConsumerState<TaskListScreen> {
                       lastDate: DateTime(2030),
                     );
                     if (d != null) {
+                      if (!ctx.mounted) return;
                       final t = await showTimePicker(
                         context: ctx,
                         initialTime: TimeOfDay.fromDateTime(selectedDate),
                       );
-                      if (t != null)
+                      if (t != null && ctx.mounted) {
                         setModalState(
                           () => selectedDate = DateTime(
                             d.year,
@@ -264,6 +265,7 @@ class _TaskListScreenState extends ConsumerState<TaskListScreen> {
                             t.minute,
                           ),
                         );
+                      }
                     }
                   },
                 ),

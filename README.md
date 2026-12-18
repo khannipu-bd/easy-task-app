@@ -1,5 +1,7 @@
 # TaskEase 🚀
 
+[![Flutter CI](https://github.com/khannipu-bd/easy-task-app/actions/workflows/ci.yml/badge.svg)](https://github.com/khannipu-bd/easy-task-app/actions/workflows/ci.yml)
+
 **TaskEase** is a clean, modern, and feature-first Task Management application developed using Flutter. It helps users manage their daily tasks efficiently with interactive categorization, a dynamic dark/light mode UI, localized task searching, and offline persistent storage.
 
 Equipped with **Local Scheduled Notifications**, TaskEase ensures you never miss a deadline again!
